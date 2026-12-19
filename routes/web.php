@@ -7,12 +7,6 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Основные страницы
-|--------------------------------------------------------------------------
-*/
-
 Route::get('/', fn () => 'home page')->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contacts', [PageController::class, 'contacts'])->name('contacts');
@@ -20,12 +14,6 @@ Route::get('/contacts', [PageController::class, 'contacts'])->name('contacts');
 Route::get('/page/1', [PageController::class, 'show1'])->name('pages.first');
 Route::get('/page/2', [PageController::class, 'show2'])->name('pages.second');
 Route::get('/page/3', [PageController::class, 'show3'])->name('pages.third');
-
-/*
-|--------------------------------------------------------------------------
-| Материалы и статьи
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/posts', [PostController::class, 'all'])->name('posts.index');
 Route::get('/posts/page/{page}', fn (int $page) => 'page number ' . $page)
@@ -39,24 +27,12 @@ Route::get('/post/{id}', [PostController::class, 'show'])
 
 Route::get('/article', [ArticleController::class, 'show'])->name('articles.show');
 
-/*
-|--------------------------------------------------------------------------
-| Пользователи
-|--------------------------------------------------------------------------
-*/
-
 Route::get('/user', [UserController::class, 'index'])->name('users.index');
 Route::get('/user/all', [UserController::class, 'all'])->name('users.all');
 Route::get('/user/profile', fn () => 'profile')->name('users.profile');
 Route::get('/user/name/{name}', [UserController::class, 'show'])->name('users.show');
 Route::get('/user/{surname}/{name}', [UserController::class, 'showFull'])
     ->name('users.full');
-
-/*
-|--------------------------------------------------------------------------
-| Дополнительные примеры маршрутизации
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/city/{name}', [CityController::class, 'show'])->name('cities.show');
 
